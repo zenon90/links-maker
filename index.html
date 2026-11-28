@@ -1,164 +1,121 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صانع روابط واتساب وتليجرام</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    body {
-      font-family: 'Tajawal', system-ui, sans-serif;
-      background-color: #f5f6f1;
-      transition: background-image 0.3s ease;
-    }
-    body.theme-wa {
-      background-image: radial-gradient(60% 60% at 50% 0%, rgba(37, 211, 102, 0.10), transparent 70%);
-    }
-    body.theme-tg {
-      background-image: radial-gradient(60% 60% at 50% 0%, rgba(36, 161, 222, 0.10), transparent 70%);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع روابط واتساب وتليجرام</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://tailwindcss.com"></script>
+<style>
+body{font-family:'Tajawal',sans-serif;background:radial-gradient(circle at top,#2e1065,#090514)}
+</style>
 </head>
-<body class="theme-wa min-h-screen flex items-center justify-center p-4 selection:bg-zinc-900/10">
+<body class="min-h-screen flex items-center justify-center p-4 text-slate-900">
 
-  <div class="w-full max-w-[440px] bg-white rounded-[24px] p-6 md:p-7 shadow-[0_8px_40px_-16px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.04)]">
-    
-    <!-- العنوان -->
-    <div class="text-center mb-5">
-      <h1 class="text-[22px] font-bold text-zinc-900">صانع الروابط المباشرة</h1>
-      <p class="text-[13px] text-zinc-500 mt-1">أنشئ روابط واتساب وتليجرام مشفرة وجاهزة للمشاركة</p>
-    </div>
-
-    <!-- أزرار التبديل بين المنصتين -->
-    <div class="grid grid-cols-2 gap-2 p-1.5 bg-zinc-100 rounded-[14px] mb-6">
-      <button id="tabWa" type="button" class="py-2.5 rounded-[10px] text-[14px] font-bold transition-all bg-white text-[#128C7E] shadow-sm flex items-center justify-center gap-2">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        <span>واتساب</span>
-      </button>
-      <button id="tabTg" type="button" class="py-2.5 rounded-[10px] text-[14px] font-bold transition-all text-zinc-500 hover:text-zinc-800 flex items-center justify-center gap-2">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span>تليجرام</span>
-      </button>
-    </div>
-
-    <!-- خيار نوع الإدخال لتليجرام فقط -->
-    <div id="tgModeBox" class="hidden mb-4">
-      <div class="flex gap-4 text-[13px]">
-        <label class="flex items-center gap-1.5 cursor-pointer font-semibold text-zinc-700">
-          <input type="radio" name="tgType" value="username" checked class="accent-[#24A1DE]">
-          <span>اسم المستخدم (@Username)</span>
-        </label>
-        <label class="flex items-center gap-1.5 cursor-pointer font-semibold text-zinc-700">
-          <input type="radio" name="tgType" value="phone" class="accent-[#24A1DE]">
-          <span>رقم الهاتف</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- الحقول -->
-    <div class="space-y-4">
-      <div>
-        <label id="targetLabel" class="block text-[13px] font-semibold text-zinc-700 mb-1.5">رقم الهاتف (مع مفتاح الدولة)</label>
-        <input 
-          type="text" 
-          id="targetInput" 
-          dir="ltr"
-          placeholder="مثال: 201012345678 أو 966501234567" 
-          class="w-full h-[46px] px-3.5 rounded-[12px] border border-zinc-200 bg-[#fafaf8] text-[14px] text-zinc-900 placeholder:text-zinc-400 focus:border-[#25D366] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#25D366]/10 transition-all text-left"
-        >
-        <p id="targetHint" class="text-[11.5px] text-zinc-400 mt-1">اكتب الرقم الدولي بدون علامة (+) أو أصفار في البداية</p>
-      </div>
-
-      <div>
-        <div class="flex justify-between items-center mb-1.5">
-          <label class="block text-[13px] font-semibold text-zinc-700">الرسالة الجاهزة (اختياري)</label>
-          <span class="text-[11px] bg-zinc-100 text-zinc-500 px-2 py-0.5 rounded-md font-medium">تشفير تلقائي URL</span>
-        </div>
-        <textarea 
-          id="messageInput" 
-          rows="3" 
-          placeholder="اكتب الرسالة هنا وسيتم تشفيرها ودمجها داخل الرابط تلقائياً..." 
-          class="w-full p-3.5 rounded-[12px] border border-zinc-200 bg-[#fafaf8] text-[14px] text-zinc-900 placeholder:text-zinc-400 focus:border-[#25D366] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#25D366]/10 transition-all resize-none"
-        ></textarea>
-      </div>
-    </div>
-
-    <!-- منطقة النتيجة -->
-    <div id="resultBox" class="hidden mt-6 pt-5 border-t border-zinc-100">
-      <div class="flex justify-between items-center mb-2">
-        <label class="text-[12px] font-semibold text-zinc-500">الرابط المشفر الجاهز:</label>
-        <span id="platformBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E7F8F0] text-[#128C7E]">WhatsApp</span>
-      </div>
-      
-      <div class="p-3 rounded-[12px] bg-zinc-50 border border-dashed border-zinc-200 break-all font-mono text-[12.5px] text-zinc-800 text-left select-all" dir="ltr" id="generatedLink"></div>
-
-      <div class="flex gap-2.5 mt-3.5">
-        <button 
-          id="copyBtn" 
-          type="button"
-          class="flex-1 h-[44px] rounded-[12px] bg-zinc-900 hover:bg-zinc-800 text-white text-[13.5px] font-semibold transition-all flex items-center justify-center gap-1.5"
-        >
-          <span>نسخ الرابط</span>
-        </button>
-        <a 
-          id="openBtn" 
-          href="#" 
-          target="_blank" 
-          class="flex-1 h-[44px] rounded-[12px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13.5px] font-semibold shadow-[0_6px_14px_-6px_#25D366AA] transition-all flex items-center justify-center gap-1.5"
-        >
-          <span id="openBtnText">فتح واتساب</span>
-        </a>
-      </div>
-    </div>
-
+<div class="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl p-6 shadow-2xl border border-purple-300/30">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-extrabold text-purple-950">صانع الروابط المباشرة</h1>
+    <p class="text-xs text-slate-500 mt-1">روابط واتساب وتليجرام مشفرة وجاهزة للمشاركة</p>
   </div>
 
-  <script>
-    let currentPlatform = 'wa'; // 'wa' or 'tg'
-    let tgSubMode = 'username'; // 'username' or 'phone'
+  <div class="grid grid-cols-2 gap-2 p-1.5 bg-purple-100 rounded-2xl mb-5">
+    <button id="bWa" onclick="setApp('wa')" class="py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow">واتساب</button>
+    <button id="bTg" onclick="setApp('tg')" class="py-2.5 rounded-xl text-sm font-bold text-purple-900/70">تليجرام</button>
+  </div>
 
-    const tabWa = document.getElementById('tabWa');
-    const tabTg = document.getElementById('tabTg');
-    const tgModeBox = document.getElementById('tgModeBox');
-    const tgRadios = document.querySelectorAll('input[name="tgType"]');
+  <div id="tgOpts" class="hidden mb-4 p-2.5 rounded-xl bg-purple-50 border border-purple-200/60 flex justify-around text-xs font-bold text-purple-950">
+    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tgM" value="user" checked onchange="setTgM('user')" class="accent-purple-700"> اسم المستخدم (@)</label>
+    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tgM" value="phone" onchange="setTgM('phone')" class="accent-purple-700"> رقم الهاتف</label>
+  </div>
+
+  <div class="space-y-4">
+    <div>
+      <label id="lbl" class="block text-xs font-bold text-slate-700 mb-1.5">رقم الهاتف (مع مفتاح الدولة)</label>
+      <input id="inp" type="text" dir="ltr" oninput="build()" placeholder="201012345678" class="w-full h-12 px-4 rounded-xl border border-purple-200 bg-purple-50/40 text-sm font-bold focus:border-purple-600 focus:bg-white focus:outline-none text-left">
+      <p id="hnt" class="text-[11px] text-slate-400 mt-1">بدون علامة (+) أو أصفار في البداية</p>
+    </div>
+
+    <div>
+      <div class="flex justify-between mb-1.5">
+        <label class="text-xs font-bold text-slate-700">الرسالة الجاهزة (اختياري)</label>
+        <span class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold">تشفير URL</span>
+      </div>
+      <textarea id="msg" rows="3" oninput="build()" placeholder="اكتب رسالتك ليتم تشفيرها تلقائياً..." class="w-full p-3.5 rounded-xl border border-purple-200 bg-purple-50/40 text-sm focus:border-purple-600 focus:bg-white focus:outline-none resize-none"></textarea>
+    </div>
+  </div>
+
+  <div id="res" class="hidden mt-5 pt-5 border-t border-purple-100">
+    <div id="lnk" dir="ltr" class="p-3 rounded-xl bg-slate-900 text-purple-200 font-mono text-xs break-all select-all text-left"></div>
     
-    const targetLabel = document.getElementById('targetLabel');
-    const targetInput = document.getElementById('targetInput');
-    const targetHint = document.getElementById('targetHint');
-    const messageInput = document.getElementById('messageInput');
-    
-    const resultBox = document.getElementById('resultBox');
-    const platformBadge = document.getElementById('platformBadge');
-    const generatedLink = document.getElementById('generatedLink');
-    const copyBtn = document.getElementById('copyBtn');
-    const openBtn = document.getElementById('openBtn');
-    const openBtnText = document.getElementById('openBtnText');
+    <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+      <button id="cpBtn" onclick="copyLnk()" class="h-11 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">نسخ الرابط</button>
+      <a id="opBtn" href="#" target="_blank" class="h-11 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-purple-600/30">فتح الرابط</a>
+    </div>
 
-    function switchPlatform(platform) {
-      currentPlatform = platform;
-      targetInput.value = '';
-      resultBox.classList.add('hidden');
+    <a id="tgApp" href="#" class="hidden mt-2.5 w-full h-10 rounded-xl bg-purple-100 text-purple-900 text-xs font-bold flex items-center justify-center hover:bg-purple-200">⚡ فتح مباشر في تطبيق تليجرام</a>
+  </div>
+</div>
 
-      if (platform === 'wa') {
-        document.body.className = 'theme-wa min-h-screen flex items-center justify-center p-4 selection:bg-zinc-900/10';
-        tabWa.className = 'py-2.5 rounded-[10px] text-[14px] font-bold transition-all bg-white text-[#128C7E] shadow-sm flex items-center justify-center gap-2';
-        tabTg.className = 'py-2.5 rounded-[10px] text-[14px] font-bold transition-all text-zinc-500 hover:text-zinc-800 flex items-center justify-center gap-2';
-        tgModeBox.classList.add('hidden');
+<script>
+let app='wa', tgM='user';
+const $=id=>document.getElementById(id);
+
+function setApp(a){
+  app=a; $('inp').value=''; $('res').classList.add('hidden');
+  const act='py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow';
+  const inact='py-2.5 rounded-xl text-sm font-bold text-purple-900/70';
+  $('bWa').className=a==='wa'?act:inact;
+  $('bTg').className=a==='tg'?act:inact;
+  $('tgOpts').classList.toggle('hidden',a==='wa');
+  updLbl();
+}
+
+function setTgM(m){tgM=m; $('inp').value=''; $('res').classList.add('hidden'); updLbl();}
+
+function updLbl(){
+  if(app==='wa'||tgM==='phone'){
+    $('lbl').textContent='رقم الهاتف (مع مفتاح الدولة)';
+    $('inp').placeholder='201012345678';
+    $('hnt').textContent='بدون علامة (+) أو أصفار في البداية';
+  }else{
+    $('lbl').textContent='اسم المستخدم في تليجرام';
+    $('inp').placeholder='username';
+    $('hnt').textContent='اكتب اليوزرنيم بدون @';
+  }
+}
+
+function build(){
+  let v=$('inp').value.trim(), m=encodeURIComponent($('msg').value.trim());
+  if(!v){$('res').classList.add('hidden');return;}
+  let url='', dUrl='';
+  if(app==='wa'){
+    let p=v.replace(/\D/g,''); if(!p)return;
+    url=`https://wa.me{p}${m?'?text='+m:''}`;
+    $('tgApp').classList.add('hidden');
+  }else{
+    if(tgM==='phone'){
+      let p=v.replace(/\D/g,''); if(!p)return;
+      url=`https://t.me{p}${m?'?text='+m:''}`;
+      dUrl=`tg://resolve?phone=${p}${m?'&text='+m:''}`;
+    }else{
+      let u=v.replace(/^@+/,'').replace(/[^a-zA-Z0-9_]/g,''); if(!u)return;
+      url=`https://t.me{u}${m?'?text='+m:''}`;
+      dUrl=`tg://resolve?domain=${u}${m?'&text='+m:''}`;
+    }
+    $('tgApp').href=dUrl;
+    $('tgApp').classList.remove('hidden');
+  }
+  $('lnk').textContent=url;
+  $('opBtn').href=url;
+  $('res').classList.remove('hidden');
+}
+
+function copyLnk(){
+  navigator.clipboard.writeText($('lnk').textContent);
+  $('cpBtn').textContent='✓ تم النسخ';
+  setTimeout(()=>$('cpBtn').textContent='نسخ الرابط',1500);
+}
+</script>
+</body>
+        </html>
         
-        targetInput.className = targetInput.className.replace(/focus:border-\[#24A1DE\] focus:ring-\[#24A1DE\]\/10/g, 'focus:border-[#25D366] focus:ring-[#25D366]/10');
-        messageInput.className = messageInput.className.replace(/focus:border-\[#24A1DE\] focus:ring-\[#24A1DE\]\/10/g, 'focus:border-[#25D366] focus:ring-[#25D366]/10');
-        
-        openBtn.className = 'flex-1 h-[44px] rounded-[12px] bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13.5px] font-semibold shadow-[0_6px_14px_-6px_#25D366AA] transition-all flex items-center justify-center gap-1.5';
-        openBtnText.textContent = 'فتح واتساب';
-        platformBadge.textContent = 'WhatsApp';
-        platformBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E7F8F0] text-[#128C7E]';
-        
-        updateInputLabels();
-      } else {
-        document.body.className = 'theme-tg min-h-screen flex items-center justify-center p-4 selection:bg-zinc-900/10';
-        tabTg.className = 'py-2.5 rounded-[10px] text-[14px] font-bold transition-all bg-white text-[#24A1DE] shadow-sm flex items-center justify-center gap-2';
-        tabWa.className = 'py-2.5 rounded-[10px] text-[14px] font-bold transition-all text-zinc-500 hover:text-zinc-800 flex items-center justify-center gap-2';
-      
