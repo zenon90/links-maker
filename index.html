@@ -1,121 +1,181 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>صانع روابط واتساب وتليجرام</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://tailwindcss.com"></script>
-<style>
-body{font-family:'Tajawal',sans-serif;background:radial-gradient(circle at top,#2e1065,#090514)}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonLink | مولد روابط واتساب وتليجرام الاحترافي</title>
+    <!-- خط كايرو العصري -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- مكتبة توليد QR Code -->
+    <script src="https://cloudflare.com"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 text-slate-900">
+<body>
 
-<div class="w-full max-w-md bg-white/95 backdrop-blur rounded-3xl p-6 shadow-2xl border border-purple-300/30">
-  <div class="text-center mb-6">
-    <h1 class="text-2xl font-extrabold text-purple-950">صانع الروابط المباشرة</h1>
-    <p class="text-xs text-slate-500 mt-1">روابط واتساب وتليجرام مشفرة وجاهزة للمشاركة</p>
-  </div>
+    <!-- خلفية نيون متحركة -->
+    <div class="neon-bg-orb orb-1"></div>
+    <div class="neon-bg-orb orb-2"></div>
 
-  <div class="grid grid-cols-2 gap-2 p-1.5 bg-purple-100 rounded-2xl mb-5">
-    <button id="bWa" onclick="setApp('wa')" class="py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow">واتساب</button>
-    <button id="bTg" onclick="setApp('tg')" class="py-2.5 rounded-xl text-sm font-bold text-purple-900/70">تليجرام</button>
-  </div>
+    <!-- شريط التنقل العلوي -->
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-bolt neon-icon"></i>
+            <span>Neon<span class="highlight">Link</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" data-target="generator"><i class="fa-solid fa-wand-magic-sparkles"></i> المولد</button></li>
+            <li><button class="nav-btn" data-target="history"><i class="fa-solid fa-clock-rotate-left"></i> السجل</button></li>
+            <li><button class="nav-btn" data-target="about"><i class="fa-solid fa-shield-halved"></i> عن التشفير</button></li>
+        </ul>
+    </nav>
 
-  <div id="tgOpts" class="hidden mb-4 p-2.5 rounded-xl bg-purple-50 border border-purple-200/60 flex justify-around text-xs font-bold text-purple-950">
-    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tgM" value="user" checked onchange="setTgM('user')" class="accent-purple-700"> اسم المستخدم (@)</label>
-    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="tgM" value="phone" onchange="setTgM('phone')" class="accent-purple-700"> رقم الهاتف</label>
-  </div>
+    <!-- الحاوية الرئيسية للصفحات -->
+    <main class="container">
 
-  <div class="space-y-4">
-    <div>
-      <label id="lbl" class="block text-xs font-bold text-slate-700 mb-1.5">رقم الهاتف (مع مفتاح الدولة)</label>
-      <input id="inp" type="text" dir="ltr" oninput="build()" placeholder="201012345678" class="w-full h-12 px-4 rounded-xl border border-purple-200 bg-purple-50/40 text-sm font-bold focus:border-purple-600 focus:bg-white focus:outline-none text-left">
-      <p id="hnt" class="text-[11px] text-slate-400 mt-1">بدون علامة (+) أو أصفار في البداية</p>
-    </div>
+        <!-- الصفحة الأولى: مولد الروابط -->
+        <section id="generator" class="page active">
+            <header class="page-header">
+                <h1>اصنع روابط تواصل <span class="neon-text">ذكية ومشفرة</span></h1>
+                <p>أنشئ روابط مباشرة لواتساب وتليجرام مع رسائل مسبقة التجهيز ورمز QR فوري.</p>
+            </header>
 
-    <div>
-      <div class="flex justify-between mb-1.5">
-        <label class="text-xs font-bold text-slate-700">الرسالة الجاهزة (اختياري)</label>
-        <span class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold">تشفير URL</span>
-      </div>
-      <textarea id="msg" rows="3" oninput="build()" placeholder="اكتب رسالتك ليتم تشفيرها تلقائياً..." class="w-full p-3.5 rounded-xl border border-purple-200 bg-purple-50/40 text-sm focus:border-purple-600 focus:bg-white focus:outline-none resize-none"></textarea>
-    </div>
-  </div>
+            <div class="grid-layout">
+                <!-- بطاقة الإدخال -->
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-sliders"></i> إعدادات الرابط</h2>
+                    </div>
 
-  <div id="res" class="hidden mt-5 pt-5 border-t border-purple-100">
-    <div id="lnk" dir="ltr" class="p-3 rounded-xl bg-slate-900 text-purple-200 font-mono text-xs break-all select-all text-left"></div>
-    
-    <div class="grid grid-cols-2 gap-2.5 mt-3.5">
-      <button id="cpBtn" onclick="copyLnk()" class="h-11 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">نسخ الرابط</button>
-      <a id="opBtn" href="#" target="_blank" class="h-11 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-purple-600/30">فتح الرابط</a>
-    </div>
+                    <!-- اختيار المنصة -->
+                    <div class="platform-selector">
+                        <button type="button" class="platform-btn active" data-platform="whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> واتساب
+                        </button>
+                        <button type="button" class="platform-btn" data-platform="telegram">
+                            <i class="fa-brands fa-telegram"></i> تليجرام
+                        </button>
+                    </div>
 
-    <a id="tgApp" href="#" class="hidden mt-2.5 w-full h-10 rounded-xl bg-purple-100 text-purple-900 text-xs font-bold flex items-center justify-center hover:bg-purple-200">⚡ فتح مباشر في تطبيق تليجرام</a>
-  </div>
-</div>
+                    <!-- خيارات تليجرام (رقم أو يوزر) -->
+                    <div id="tg-type-selector" class="sub-selector hidden">
+                        <label class="radio-card">
+                            <input type="radio" name="tgType" value="username" checked>
+                            <span>اسم المستخدم (@)</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="tgType" value="phone">
+                            <span>رقم الهاتف (+)</span>
+                        </label>
+                    </div>
 
-<script>
-let app='wa', tgM='user';
-const $=id=>document.getElementById(id);
+                    <!-- حقل الرقم أو اسم المستخدم -->
+                    <div class="input-group">
+                        <label id="identifier-label">رقم الهاتف (مع رمز الدولة بدون + أو أصفار)</label>
+                        <div class="input-wrapper">
+                            <i id="identifier-icon" class="fa-solid fa-phone"></i>
+                            <input type="text" id="identifier-input" placeholder="مثال: 201000000000" autocomplete="off">
+                        </div>
+                    </div>
 
-function setApp(a){
-  app=a; $('inp').value=''; $('res').classList.add('hidden');
-  const act='py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white shadow';
-  const inact='py-2.5 rounded-xl text-sm font-bold text-purple-900/70';
-  $('bWa').className=a==='wa'?act:inact;
-  $('bTg').className=a==='tg'?act:inact;
-  $('tgOpts').classList.toggle('hidden',a==='wa');
-  updLbl();
-}
+                    <!-- حقل الرسالة الجاهزة -->
+                    <div class="input-group">
+                        <label>الرسالة الجاهزة (اختياري - سيتم تشفيرها في الرابط)</label>
+                        <textarea id="message-input" rows="4" placeholder="اكتب رسالتك هنا... مثال: مرحباً، أود الاستفسار عن خدماتكم!"></textarea>
+                    </div>
 
-function setTgM(m){tgM=m; $('inp').value=''; $('res').classList.add('hidden'); updLbl();}
+                    <button id="generate-btn" class="neon-btn-primary">
+                        <i class="fa-solid fa-rocket"></i> توليد الرابط المشفر
+                    </button>
+                </div>
 
-function updLbl(){
-  if(app==='wa'||tgM==='phone'){
-    $('lbl').textContent='رقم الهاتف (مع مفتاح الدولة)';
-    $('inp').placeholder='201012345678';
-    $('hnt').textContent='بدون علامة (+) أو أصفار في البداية';
-  }else{
-    $('lbl').textContent='اسم المستخدم في تليجرام';
-    $('inp').placeholder='username';
-    $('hnt').textContent='اكتب اليوزرنيم بدون @';
-  }
-}
+                <!-- بطاقة النتيجة والـ QR -->
+                <div class="card glass-card result-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-link"></i> النتيجة الجاهزة</h2>
+                    </div>
 
-function build(){
-  let v=$('inp').value.trim(), m=encodeURIComponent($('msg').value.trim());
-  if(!v){$('res').classList.add('hidden');return;}
-  let url='', dUrl='';
-  if(app==='wa'){
-    let p=v.replace(/\D/g,''); if(!p)return;
-    url=`https://wa.me{p}${m?'?text='+m:''}`;
-    $('tgApp').classList.add('hidden');
-  }else{
-    if(tgM==='phone'){
-      let p=v.replace(/\D/g,''); if(!p)return;
-      url=`https://t.me{p}${m?'?text='+m:''}`;
-      dUrl=`tg://resolve?phone=${p}${m?'&text='+m:''}`;
-    }else{
-      let u=v.replace(/^@+/,'').replace(/[^a-zA-Z0-9_]/g,''); if(!u)return;
-      url=`https://t.me{u}${m?'?text='+m:''}`;
-      dUrl=`tg://resolve?domain=${u}${m?'&text='+m:''}`;
-    }
-    $('tgApp').href=dUrl;
-    $('tgApp').classList.remove('hidden');
-  }
-  $('lnk').textContent=url;
-  $('opBtn').href=url;
-  $('res').classList.remove('hidden');
-}
+                    <div id="empty-state" class="empty-state">
+                        <i class="fa-solid fa-qrcode pulse-icon"></i>
+                        <p>أدخل البيانات واضغط على "توليد الرابط" لعرض النتيجة ورمز QR هنا.</p>
+                    </div>
 
-function copyLnk(){
-  navigator.clipboard.writeText($('lnk').textContent);
-  $('cpBtn').textContent='✓ تم النسخ';
-  setTimeout(()=>$('cpBtn').textContent='نسخ الرابط',1500);
-}
-</script>
+                    <div id="result-content" class="result-content hidden">
+                        <!-- عرض الرابط النهائي -->
+                        <div class="input-group">
+                            <label>الرابط المشفر الجاهز للمشاركة:</label>
+                            <div class="copy-box">
+                                <input type="text" id="final-url" readonly>
+                                <button id="copy-btn" title="نسخ الرابط"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- عرض التشفير الخام للرسالة -->
+                        <div class="encoded-preview">
+                            <small>معاينة التشفير (URL Encoded):</small>
+                            <code id="encoded-text-preview">...</code>
+                        </div>
+
+                        <!-- رمز QR -->
+                        <div class="qr-section">
+                            <div id="qrcode-container"></div>
+                            <div class="action-buttons">
+                                <a id="test-link-btn" href="#" target="_blank" class="neon-btn-secondary">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> تجربة الرابط
+                                </a>
+                                <button id="download-qr-btn" class="neon-btn-outline">
+                                    <i class="fa-solid fa-download"></i> تحميل QR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الصفحة الثانية: سجل الروابط -->
+        <section id="history" class="page">
+            <header class="page-header">
+                <h1>سجل الروابط <span class="neon-text">المحفوظة</span></h1>
+                <p>يتم حفظ روابطك محلياً في متصفحك لسهولة الوصول إليها لاحقاً.</p>
+                <button id="clear-history-btn" class="neon-btn-danger"><i class="fa-solid fa-trash"></i> مسح السجل بالكامل</button>
+            </header>
+            <div id="history-grid" class="cards-grid">
+                <!-- يتم تعبئة البطاقات هنا بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- الصفحة الثالثة: عن التشفير والأمان -->
+        <section id="about" class="page">
+            <header class="page-header">
+                <h1>كيف يعمل <span class="neon-text">تشفير الروابط؟</span></h1>
+                <p>تقنيات حديثة لضمان عمل روابطك بكفاءة على جميع الأجهزة.</p>
+            </header>
+            <div class="cards-grid">
+                <div class="card glass-card info-card">
+                    <i class="fa-solid fa-code neon-badge"></i>
+                    <h3>ترميز النصوص (Percent-Encoding)</h3>
+                    <p>يتم تحويل النصوص العربية، المسافات، والرموز التعبيرية إلى صيغة قياسية آمنة (UTF-8 URL Encoding) يفهمها المتصفح وتطبيقات المراسلة دون تلف النص.</p>
+                </div>
+                <div class="card glass-card info-card">
+                    <i class="fa-solid fa-user-shield neon-badge"></i>
+                    <h3>خصوصية تامة 100%</h3>
+                    <p>تتم جميع عمليات التشفير وتوليد الأكواد داخل متصفحك مباشرة (Client-Side). لا يتم إرسال أي أرقام هواتف أو رسائل إلى أي خادم خارجي.</p>
+                </div>
+                <div class="card glass-card info-card">
+                    <i class="fa-solid fa-mobile-screen-button neon-badge"></i>
+                    <h3>توافق شامل</h3>
+                    <p>الروابط المولدة تستخدم البروتوكولات الرسمية (wa.me و t.me) مما يضمن فتح التطبيق مباشرة على الهواتف الذكية أو نسخة الويب على الحاسوب.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- إشعار منبثق (Toast) -->
+    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+
+    <script src="app.js"></script>
 </body>
-        </html>
-        
+</html>
