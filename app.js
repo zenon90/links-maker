@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
     const navBtns = document.querySelectorAll('.nav-btn');
     const pages = document.querySelectorAll('.page');
 
@@ -27,20 +27,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentTgType = 'username';
 
     navBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
             navBtns.forEach(b => b.classList.remove('active'));
             pages.forEach(p => p.classList.remove('active'));
 
             btn.classList.add('active');
             const targetId = btn.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
 
             if (targetId === 'history') renderHistory();
         });
     });
 
     platformBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
             platformBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentPlatform = btn.getAttribute('data-platform');
@@ -56,111 +61,137 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function updateInputUI() {
+        if (!identifierInput) return;
         identifierInput.value = '';
         if (currentPlatform === 'whatsapp') {
-            tgTypeSelector.classList.add('hidden');
-            identifierLabel.textContent = 'رقم الهاتف (مع رمز الدولة بدون + أو أصفار)';
+            if (tgTypeSelector) tgTypeSelector.classList.add('hidden');
+            if (identifierLabel) identifierLabel.textContent = 'رقم الهاتف (مع رمز الدولة بدون + أو أصفار)';
             identifierInput.placeholder = 'مثال: 201000000000';
-            identifierIcon.className = 'fa-solid fa-phone';
+            if (identifierIcon) identifierIcon.className = 'fa-solid fa-phone';
         } else {
-            tgTypeSelector.classList.remove('hidden');
+            if (tgTypeSelector) tgTypeSelector.classList.remove('hidden');
             if (currentTgType === 'username') {
-                identifierLabel.textContent = 'اسم المستخدم في تليجرام (Username)';
+                if (identifierLabel) identifierLabel.textContent = 'اسم المستخدم في تليجرام (Username)';
                 identifierInput.placeholder = 'مثال: username (بدون @)';
-                identifierIcon.className = 'fa-solid fa-at';
+                if (identifierIcon) identifierIcon.className = 'fa-solid fa-at';
             } else {
-                identifierLabel.textContent = 'رقم الهاتف المرتبط بتليجرام (مع رمز الدولة)';
+                if (identifierLabel) identifierLabel.textContent = 'رقم الهاتف المرتبط بتليجرام (مع رمز الدولة)';
                 identifierInput.placeholder = 'مثال: +201000000000';
-                identifierIcon.className = 'fa-solid fa-phone';
+                if (identifierIcon) identifierIcon.className = 'fa-solid fa-phone';
             }
         }
     }
 
-    generateBtn.addEventListener('click', () => {
-        let rawId = identifierInput.value.trim();
-        const rawMessage = messageInput.value.trim();
+    if (generateBtn) {
+        generateBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            let rawId = identifierInput.value.trim();
+            const rawMessage = messageInput.value.trim();
 
-        if (!rawId) {
-            showToast('يرجى إدخال رقم الهاتف أو اسم المستخدم أولاً!');
-            return;
-        }
-
-        const encodedMessage = encodeURIComponent(rawMessage);
-        let generatedUrl = '';
-
-        if (currentPlatform === 'whatsapp') {
-            const cleanPhone = rawId.replace(/[^0-9]/g, '');
-            generatedUrl = `https://wa.me/${cleanPhone}`;
-            if (rawMessage) {
-                generatedUrl += `?text=${encodedMessage}`;
+            if (!rawId) {
+                showToast('يرجى إدخال رقم الهاتف أو اسم المستخدم أولاً!');
+                return;
             }
-        } else {
-            if (currentTgType === 'username') {
-                const cleanUser = rawId.replace(/^@/, '');
-                generatedUrl = `https://t.me/${cleanUser}`;
+
+            const encodedMessage = encodeURIComponent(rawMessage);
+            let generatedUrl = '';
+
+            if (currentPlatform === 'whatsapp') {
+                const cleanPhone = rawId.replace(/[^0-9]/g, '');
+                generatedUrl = `https://wa.me/${cleanPhone}`;
+                if (rawMessage) {
+                    generatedUrl += `?text=${encodedMessage}`;
+                }
             } else {
-                let cleanPhone = rawId.replace(/[^0-9+]/g, '');
-                if (!cleanPhone.startsWith('+')) cleanPhone = '+' + cleanPhone;
-                generatedUrl = `https://t.me/${cleanPhone}`;
+                if (currentTgType === 'username') {
+                    const cleanUser = rawId.replace(/^@/, '');
+                    generatedUrl = `https://t.me/${cleanUser}`;
+                } else {
+                    let cleanPhone = rawId.replace(/[^0-9+]/g, '');
+                    if (!cleanPhone.startsWith('+')) cleanPhone = '+' + cleanPhone;
+                    generatedUrl = `https://t.me/${cleanPhone}`;
+                }
+                if (rawMessage) {
+                    generatedUrl += `?text=${encodedMessage}`;
+                }
             }
-            if (rawMessage) {
-                generatedUrl += `?text=${encodedMessage}`;
+
+            if (emptyState) emptyState.classList.add('hidden');
+            if (resultContent) resultContent.classList.remove('hidden');
+
+            if (finalUrlInput) finalUrlInput.value = generatedUrl;
+            if (testLinkBtn) testLinkBtn.href = generatedUrl;
+            if (encodedPreview) encodedPreview.textContent = rawMessage ? encodedMessage : 'لا توجد رسالة مرفقة';
+
+            if (qrContainer) {
+                qrContainer.innerHTML = '';
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrContainer, {
+                        text: generatedUrl,
+                        width: 170,
+                        height: 170,
+                        colorDark: "#240046",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    qrContainer.innerHTML = '<p style="color:#240046;font-size:12px;">تعذر تحميل QR بدون إنترنت</p>';
+                }
             }
-        }
 
-        emptyState.classList.add('hidden');
-        resultContent.classList.remove('hidden');
+            saveToHistory({
+                id: Date.now(),
+                platform: currentPlatform,
+                target: rawId,
+                message: rawMessage || 'بدون رسالة',
+                url: generatedUrl,
+                date: new Date().toLocaleDateString('ar-EG')
+            });
 
-        finalUrlInput.value = generatedUrl;
-        testLinkBtn.href = generatedUrl;
-        encodedPreview.textContent = rawMessage ? encodedMessage : 'لا توجد رسالة مرفقة';
-
-        qrContainer.innerHTML = '';
-        new QRCode(qrContainer, {
-            text: generatedUrl,
-            width: 170,
-            height: 170,
-            colorDark: "#240046",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
+            showToast('تم توليد الرابط وتشفير الرسالة بنجاح!');
         });
+    }
 
-        saveToHistory({
-            id: Date.now(),
-            platform: currentPlatform,
-            target: rawId,
-            message: rawMessage || 'بدون رسالة',
-            url: generatedUrl,
-            date: new Date().toLocaleDateString('ar-EG')
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            copyText(finalUrlInput.value);
+            showToast('تم نسخ الرابط إلى الحافظة!');
         });
+    }
 
-        showToast('تم توليد الرابط وتشفير الرسالة بنجاح!');
-    });
-
-    copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(finalUrlInput.value);
-        showToast('تم نسخ الرابط إلى الحافظة!');
-    });
-
-    downloadQrBtn.addEventListener('click', () => {
-        const img = qrContainer.querySelector('img');
-        if (img) {
-            const link = document.createElement('a');
-            link.href = img.src;
-            link.download = `NeonLink-${currentPlatform}.png`;
-            link.click();
-        }
-    });
+    if (downloadQrBtn) {
+        downloadQrBtn.addEventListener('click', () => {
+            const img = qrContainer.querySelector('img');
+            const canvas = qrContainer.querySelector('canvas');
+            const dataUrl = img ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
+            if (dataUrl) {
+                const link = document.createElement('a');
+                link.href = dataUrl;
+                link.download = `NeonLink-${currentPlatform}.png`;
+                link.click();
+            }
+        });
+    }
 
     function saveToHistory(item) {
-        let history = JSON.parse(localStorage.getItem('neonLinksHistory')) || [];
-        history.unshift(item);
-        if (history.length > 20) history.pop();
-        localStorage.setItem('neonLinksHistory', JSON.stringify(history));
+        try {
+            let history = JSON.parse(localStorage.getItem('neonLinksHistory')) || [];
+            history.unshift(item);
+            if (history.length > 20) history.pop();
+            localStorage.setItem('neonLinksHistory', JSON.stringify(history));
+        } catch (err) {
+            console.warn('Storage restricted', err);
+        }
     }
 
     function renderHistory() {
-        const history = JSON.parse(localStorage.getItem('neonLinksHistory')) || [];
+        if (!historyGrid) return;
+        let history = [];
+        try {
+            history = JSON.parse(localStorage.getItem('neonLinksHistory')) || [];
+        } catch (err) {
+            history = [];
+        }
         historyGrid.innerHTML = '';
 
         if (history.length === 0) {
@@ -183,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <p style="font-size:0.9rem; color: var(--text-secondary); margin-top:5px;"><strong>الرسالة:</strong> ${item.message}</p>
                 <span class="history-url">${item.url}</span>
                 <div style="display:flex; gap:10px; margin-top:15px;">
-                    <button class="neon-btn-outline copy-hist-btn" data-url="${item.url}">نسخ</button>
+                    <button type="button" class="neon-btn-outline copy-hist-btn" data-url="${item.url}">نسخ</button>
                     <a href="${item.url}" target="_blank" class="neon-btn-secondary">فتح</a>
                 </div>
             `;
@@ -192,22 +223,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.copy-hist-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                navigator.clipboard.writeText(btn.getAttribute('data-url'));
+                copyText(btn.getAttribute('data-url'));
                 showToast('تم نسخ الرابط من السجل!');
             });
         });
     }
 
-    clearHistoryBtn.addEventListener('click', () => {
-        localStorage.removeItem('neonLinksHistory');
-        renderHistory();
-        showToast('تم مسح السجل بنجاح');
-    });
+    if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', () => {
+            try {
+                localStorage.removeItem('neonLinksHistory');
+            } catch (err) {}
+            renderHistory();
+            showToast('تم مسح السجل بنجاح');
+        });
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+    }
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
+        if (!toast) return;
         toast.textContent = msg;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 3000);
     }
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
