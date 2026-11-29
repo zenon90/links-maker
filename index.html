@@ -8,119 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link rel="stylesheet" href="style.css">
-    <style>
-        *, *::before, *::after, body, input, textarea, button, select {
-            font-family: Tahoma, Arial, "Segoe UI", sans-serif !important;
-        }
-        .fa, .fas, .far, .fal, .fab, .fa-solid, .fa-regular, .fa-brands {
-            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
-        }
-        .fa-brands, .fab {
-            font-family: "Font Awesome 6 Brands" !important;
-        }
-        .zenon-footer {
-            margin-top: 4rem;
-            padding: 2.5rem 20px;
-            text-align: center;
-            background: rgba(12, 2, 28, 0.85);
-            backdrop-filter: blur(15px);
-            border-top: 1px solid rgba(199, 125, 255, 0.35);
-            box-shadow: 0 -5px 25px rgba(157, 78, 221, 0.15);
-            position: relative;
-        }
-        .zenon-footer::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 20%;
-            right: 20%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #c77dff, #ff007f, transparent);
-        }
-        .dev-portal-link {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            margin-bottom: 1.5rem;
-            transition: transform 0.35s ease;
-        }
-        .dev-portal-link:hover {
-            transform: translateY(-4px);
-        }
-        .blackhole-svg {
-            width: 78px;
-            height: 78px;
-            filter: drop-shadow(0 0 14px rgba(199, 125, 255, 0.85));
-            transition: filter 0.35s ease;
-        }
-        .dev-portal-link:hover .blackhole-svg {
-            filter: drop-shadow(0 0 22px #e0aaff) drop-shadow(0 0 10px #9d4edd);
-        }
-        .dev-portal-text {
-            color: #e0aaff;
-            font-size: 0.98rem;
-            font-weight: bold;
-            text-shadow: 0 0 10px rgba(199, 125, 255, 0.6);
-            letter-spacing: 0.3px;
-            transition: color 0.3s ease;
-        }
-        .dev-portal-link:hover .dev-portal-text {
-            color: #ffffff;
-            text-shadow: 0 0 15px #c77dff;
-        }
-        .footer-socials {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 1.2rem;
-        }
-        .social-neon-link {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            text-decoration: none;
-            background: rgba(24, 5, 52, 0.7);
-            border: 1px solid rgba(199, 125, 255, 0.35);
-            transition: all 0.3s ease;
-        }
-        .social-neon-link.wa-icon {
-            color: #00f5d4;
-            box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
-        }
-        .social-neon-link.wa-icon:hover {
-            background: #00f5d4;
-            color: #05010a;
-            transform: translateY(-3px);
-            box-shadow: 0 0 22px rgba(0, 245, 212, 0.8);
-        }
-        .social-neon-link.tg-icon {
-            color: #48cae4;
-            box-shadow: 0 0 12px rgba(72, 202, 228, 0.25);
-        }
-        .social-neon-link.tg-icon:hover {
-            background: #48cae4;
-            color: #05010a;
-            transform: translateY(-3px);
-            box-shadow: 0 0 22px rgba(72, 202, 228, 0.8);
-        }
-        .zenon-footer p {
-            color: #cbb2fe;
-            font-size: 0.95rem;
-            font-weight: normal;
-        }
-        .zenon-brand {
-            color: #e0aaff;
-            font-weight: bold;
-            text-shadow: 0 0 12px rgba(199, 125, 255, 0.7);
-        }
-    </style>
 </head>
 <body>
 
@@ -144,7 +31,7 @@
         <section id="generator" class="page active">
             <header class="page-header">
                 <h1>اصنع روابط تواصل <span class="neon-text">ذكية ومشفرة</span></h1>
-                <p>أنشئ روابط مباشرة لواتساب وتليجرام برقم الهاتف أو اسم المستخدم مع رسائل مشفرة ورمز QR فوري.</p>
+                <p>أنشئ روابط مباشرة لواتساب وتليجرام برقم الهاتف أو اسم المستخدم مع رسائل مسبقة التجهيز ورمز QR فوري.</p>
             </header>
 
             <div class="grid-layout">
@@ -174,7 +61,7 @@
                     </div>
 
                     <div class="input-group">
-                        <label id="identifier-label">رقم الهاتف (مع رمز الدولة بدون + أو أصفار)</label>
+                        <label id="identifier-label">رقم الهاتف في واتساب (مع رمز الدولة بدون + أو أصفار)</label>
                         <div class="input-wrapper">
                             <i id="identifier-icon" class="fa-solid fa-phone"></i>
                             <input type="text" id="identifier-input" placeholder="مثال: 201000000000" autocomplete="off">
@@ -218,7 +105,7 @@
                         <div class="qr-section">
                             <div id="qrcode-container"></div>
                             <div class="action-buttons">
-                                <a id="test-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="neon-btn-secondary">
+                                <a id="test-link-btn" href="#" target="_blank" class="neon-btn-secondary">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i> تجربة الرابط
                                 </a>
                                 <button type="button" id="download-qr-btn" class="neon-btn-outline">
@@ -259,45 +146,48 @@
                 <div class="card glass-card info-card">
                     <i class="fa-solid fa-mobile-screen-button neon-badge"></i>
                     <h3>توافق شامل</h3>
-                    <p>الروابط المولدة تستخدم البروتوكولات الرسمية (wa.me و t.me) سواء برقم الهاتف أو باسم المستخدم لضمان فتح التطبيق مباشرة على جميع الأجهزة.</p>
+                    <p>الروابط المولدة تستخدم البروتوكولات الرسمية (wa.me و t.me) مما يضمن فتح التطبيق مباشرة على الهواتف الذكية أو نسخة الويب على الحاسوب.</p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer class="zenon-footer">
+    <footer class="luxury-footer">
         <a href="https://zenon90.github.io/web" target="_blank" rel="noopener noreferrer" class="dev-portal-link" title="زيارة موقع المطور">
-            <svg class="blackhole-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <svg width="68" height="44" viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg" class="black-hole-svg">
                 <defs>
                     <radialGradient id="bhGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="30%" stop-color="#9d4edd" stop-opacity="0.8"/>
-                        <stop offset="65%" stop-color="#5a189a" stop-opacity="0.35"/>
+                        <stop offset="30%" stop-color="#a855f7" stop-opacity="0.95"/>
+                        <stop offset="70%" stop-color="#6b21a8" stop-opacity="0.4"/>
                         <stop offset="100%" stop-color="#05010a" stop-opacity="0"/>
                     </radialGradient>
-                    <linearGradient id="bhRing" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#e0aaff"/>
-                        <stop offset="50%" stop-color="#9d4edd"/>
-                        <stop offset="100%" stop-color="#c77dff"/>
+                    <linearGradient id="bhRing" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#9333ea"/>
+                        <stop offset="50%" stop-color="#f5d0fe"/>
+                        <stop offset="100%" stop-color="#ec4899"/>
                     </linearGradient>
                 </defs>
-                <circle cx="60" cy="60" r="54" fill="url(#bhGlow)"/>
-                <ellipse cx="60" cy="60" rx="50" ry="15" transform="rotate(-22 60 60)" fill="none" stroke="url(#bhRing)" stroke-width="3.5"/>
-                <circle cx="60" cy="60" r="24" fill="#05010a" stroke="#c77dff" stroke-width="2.5"/>
-                <path d="M 14 78 A 50 15 -22 0 0 106 42" fill="none" stroke="#e0aaff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="50" cy="32" r="30" fill="url(#bhGlow)"/>
+                <ellipse cx="50" cy="32" rx="44" ry="11" fill="none" stroke="url(#bhRing)" stroke-width="3" transform="rotate(-14 50 32)"/>
+                <circle cx="50" cy="32" r="14" fill="#030007" stroke="#d946ef" stroke-width="2"/>
+                <path d="M 10 35 Q 50 47 90 29" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
             <span class="dev-portal-text">زيارة موقع المطور</span>
         </a>
 
-        <div class="footer-socials">
-            <a href="https://wa.me/201117092028" target="_blank" rel="noopener noreferrer" class="social-neon-link wa-icon" title="تواصل عبر واتساب">
+        <div class="social-links-row">
+            <a href="https://wa.me/201117092028" target="_blank" rel="noopener noreferrer" title="تواصل عبر واتساب" class="social-orb social-wa">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
-            <a href="https://t.me/201117092028" target="_blank" rel="noopener noreferrer" class="social-neon-link tg-icon" title="تواصل عبر تليجرام">
+            <a href="https://t.me/201117092028" target="_blank" rel="noopener noreferrer" title="تواصل عبر تليجرام" class="social-orb social-tg">
                 <i class="fa-brands fa-telegram"></i>
             </a>
         </div>
-        <p>جميع الحقوق محفوظة <span class="zenon-brand">zenon®</span></p>
+
+        <p class="copyright-text">
+            جميع الحقوق محفوظة <span class="copyright-brand">zenon&reg;</span>
+        </p>
     </footer>
 
     <div id="toast" class="toast">تم النسخ بنجاح!</div>
