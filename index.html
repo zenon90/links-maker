@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenon Links | مولد روابط واتساب وتليجرام</title>
+    <title>Zenon Links | مولد روابط واتساب وتليجرام المشفرة</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -13,48 +13,60 @@
 
     <div class="bg-glow"></div>
 
-    <!-- الشريط العلوي -->
-    <header class="topbar">
-        <button id="menu-toggle" class="menu-btn" aria-label="القائمة">
+    <!-- شريط التنقل العلوي -->
+    <header class="top-bar">
+        <button id="menu-toggle-btn" class="menu-btn" aria-label="القائمة">
             <i class="fa-solid fa-bars"></i>
         </button>
 
-        <div class="brand" data-nav="generator">
+        <div class="brand">
             <i class="fa-solid fa-bolt brand-icon"></i>
-            <span>Zenon <span class="accent">Links</span></span>
+            <span>Zenon <span class="brand-accent">Links</span></span>
         </div>
 
         <nav class="desktop-nav">
-            <button class="nav-link active" data-target="generator">المولد</button>
-            <button class="nav-link" data-target="history">السجل</button>
-            <button class="nav-link" data-target="updates">التحديثات</button>
-            <button class="nav-link" data-target="about">عن التشفير</button>
+            <button class="nav-item active" data-target="generator">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> المولد
+            </button>
+            <button class="nav-item" data-target="history">
+                <i class="fa-solid fa-clock-rotate-left"></i> السجل
+            </button>
+            <button class="nav-item" data-target="about">
+                <i class="fa-solid fa-shield-halved"></i> عن التشفير
+            </button>
         </nav>
     </header>
 
     <!-- القائمة الجانبية على اليمين -->
     <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
-    <aside id="right-sidebar" class="sidebar">
+    <aside id="right-sidebar" class="right-sidebar">
         <div class="sidebar-header">
-            <span>Zenon <span class="accent">Links</span></span>
-            <button id="sidebar-close" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            <span class="sidebar-title">Zenon Links</span>
+            <button id="close-sidebar-btn" class="close-btn" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-        <div class="sidebar-menu">
-            <button class="side-link active" data-target="generator"><i class="fa-solid fa-wand-magic-sparkles"></i> مولد الروابط</button>
-            <button class="side-link" data-target="history"><i class="fa-solid fa-clock-rotate-left"></i> سجل الروابط</button>
-            <button class="side-link" data-target="updates"><i class="fa-solid fa-bullhorn"></i> قناة التحديثات</button>
-            <button class="side-link" data-target="about"><i class="fa-solid fa-shield-halved"></i> عن التشفير</button>
+        <div class="sidebar-links">
+            <button class="nav-item active" data-target="generator">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> مولد الروابط
+            </button>
+            <button class="nav-item" data-target="history">
+                <i class="fa-solid fa-clock-rotate-left"></i> سجل الروابط
+            </button>
+            <button class="nav-item" data-target="about">
+                <i class="fa-solid fa-shield-halved"></i> عن التشفير
+            </button>
         </div>
     </aside>
 
     <!-- المحتوى الرئيسي -->
-    <main class="container">
+    <main class="main-container">
 
-        <!-- 1. صفحة المولد -->
+        <!-- صفحة المولد -->
         <section id="generator" class="page active">
-            <div class="section-head">
-                <h1>مولد روابط <span class="neon-gradient">Zenon Links</span></h1>
-                <p>أنشئ روابط مباشرة لواتساب وتليجرام برقم الهاتف أو اسم المستخدم مع تشفير الرسائل.</p>
+            <div class="hero-header">
+                <h1>اصنع روابط تواصل <span class="neon-highlight">ذكية ومشفرة</span></h1>
+                <p>أنشئ روابط مباشرة لواتساب وتليجرام برقم الهاتف أو اسم المستخدم مع رسالة جاهزة ورمز QR فوري.</p>
             </div>
 
             <div class="generator-grid">
@@ -66,18 +78,18 @@
                     </div>
 
                     <div class="platform-tabs">
-                        <button type="button" class="plat-btn active" data-platform="whatsapp">
+                        <button type="button" class="platform-tab active" data-platform="whatsapp">
                             <i class="fa-brands fa-whatsapp"></i> واتساب
                         </button>
-                        <button type="button" class="plat-btn" data-platform="telegram">
+                        <button type="button" class="platform-tab" data-platform="telegram">
                             <i class="fa-brands fa-telegram"></i> تليجرام
                         </button>
                     </div>
 
-                    <div class="type-tabs">
+                    <div class="type-selector">
                         <label class="type-option">
                             <input type="radio" name="idType" value="phone" checked>
-                            <span>رقم الهاتف (+)</span>
+                            <span>رقم الهاتف</span>
                         </label>
                         <label class="type-option">
                             <input type="radio" name="idType" value="username">
@@ -85,21 +97,21 @@
                         </label>
                     </div>
 
-                    <div class="field">
-                        <label id="id-label">رقم الهاتف (مع رمز الدولة بدون + أو أصفار)</label>
-                        <div class="input-box">
-                            <i id="id-icon" class="fa-solid fa-phone"></i>
-                            <input type="text" id="id-input" placeholder="مثال: 201117092028" autocomplete="off">
+                    <div class="form-group">
+                        <label id="identifier-label">رقم الهاتف (مع رمز الدولة بدون + أو أصفار)</label>
+                        <div class="input-field">
+                            <i id="identifier-icon" class="fa-solid fa-phone"></i>
+                            <input type="text" id="identifier-input" placeholder="مثال: 201000000000" autocomplete="off">
                         </div>
                     </div>
 
-                    <div class="field">
-                        <label>الرسالة الجاهزة (اختياري - يتم تشفيرها تلقائياً)</label>
-                        <textarea id="msg-input" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+                    <div class="form-group">
+                        <label>الرسالة الجاهزة (اختياري - سيتم تشفيرها داخل الرابط)</label>
+                        <textarea id="message-input" rows="4" placeholder="اكتب رسالتك هنا... مثال: مرحباً، أود الاستفسار عن التفاصيل"></textarea>
                     </div>
 
-                    <button id="generate-btn" class="btn-primary">
-                        <i class="fa-solid fa-bolt"></i> توليد الرابط المشفر
+                    <button type="button" id="generate-btn" class="btn-primary">
+                        <i class="fa-solid fa-rocket"></i> توليد الرابط المشفر
                     </button>
                 </div>
 
@@ -107,35 +119,37 @@
                 <div class="card">
                     <div class="card-title">
                         <i class="fa-solid fa-link"></i>
-                        <h2>النتيجة ورمز QR</h2>
+                        <h2>الرابط والرمز الجاهز</h2>
                     </div>
 
-                    <div id="empty-result" class="empty-box">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <p>أدخل البيانات واضغط على توليد الرابط لعرض النتيجة هنا.</p>
+                    <div id="empty-state" class="empty-box">
+                        <i class="fa-solid fa-qrcode empty-icon"></i>
+                        <p>أدخل البيانات واضغط على "توليد الرابط المشفر" لعرض الرابط ورمز QR هنا.</p>
                     </div>
 
-                    <div id="active-result" class="active-result hidden">
-                        <div class="field">
-                            <label>الرابط النهائي:</label>
-                            <div class="copy-row">
-                                <input type="text" id="result-url" readonly>
-                                <button id="copy-btn" title="نسخ"><i class="fa-regular fa-copy"></i></button>
+                    <div id="result-box" class="result-box hidden">
+                        <div class="form-group">
+                            <label>الرابط النهائي المشفر:</label>
+                            <div class="copy-group">
+                                <input type="text" id="final-url" readonly>
+                                <button type="button" id="copy-btn" title="نسخ الرابط">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
                             </div>
                         </div>
 
                         <div class="encoded-box">
-                            <span>التشفير المضمن (URL Encoded):</span>
+                            <span class="encoded-title">معاينة التشفير (URL Encoded):</span>
                             <code id="encoded-preview">...</code>
                         </div>
 
                         <div class="qr-wrapper">
-                            <div id="qrcode"></div>
+                            <div id="qrcode-container"></div>
                             <div class="result-actions">
-                                <a id="open-link-btn" href="#" target="_blank" class="btn-cyan">
+                                <a id="test-link-btn" href="#" target="_blank" class="btn-secondary">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح الرابط
                                 </a>
-                                <button id="download-qr-btn" class="btn-outline">
+                                <button type="button" id="download-qr-btn" class="btn-outline">
                                     <i class="fa-solid fa-download"></i> تحميل QR
                                 </button>
                             </div>
@@ -145,79 +159,46 @@
             </div>
         </section>
 
-        <!-- 2. صفحة السجل -->
+        <!-- صفحة السجل -->
         <section id="history" class="page">
-            <div class="section-head">
-                <h1>سجل <span class="neon-gradient">الروابط المحفوظة</span></h1>
-                <p>يتم حفظ روابطك محلياً في متصفحك لسهولة الوصول إليها.</p>
-                <button id="clear-history-btn" class="btn-danger"><i class="fa-solid fa-trash"></i> مسح السجل</button>
+            <div class="hero-header">
+                <h1>سجل الروابط <span class="neon-highlight">المحفوظة</span></h1>
+                <p>يتم حفظ روابطك محلياً في متصفحك لسهولة الوصول إليها ونسخها في أي وقت.</p>
+                <button type="button" id="clear-history-btn" class="btn-danger">
+                    <i class="fa-solid fa-trash"></i> مسح السجل بالكامل
+                </button>
             </div>
-            <div id="history-list" class="cards-grid"></div>
+            <div id="history-grid" class="cards-grid"></div>
         </section>
 
-        <!-- 3. صفحة قناة التحديثات -->
-        <section id="updates" class="page">
-            <div class="section-head">
-                <h1>قناة <span class="neon-gradient">التحديثات</span></h1>
-                <p>تابع أحدث الإصدارات والميزات الجديدة في موقع Zenon Links.</p>
-            </div>
-
-            <div class="card update-hero">
-                <i class="fa-brands fa-telegram hero-tg-icon"></i>
-                <h2>انضم لقناة المطور الرسمية</h2>
-                <p>احصل على إشعارات فورية عند إطلاق أدوات وتحديثات جديدة.</p>
-                <a href="https://t.me/201117092028" target="_blank" class="btn-primary inline-btn">
-                    <i class="fa-brands fa-telegram"></i> متابعة على تليجرام
-                </a>
-            </div>
-
-            <div class="cards-grid">
-                <div class="card">
-                    <span class="ver-tag">الإصدار 2.5</span>
-                    <h3>تسريع التمرير والواجهة</h3>
-                    <p>تحسين أداء الصفحة بالكامل لتعمل بسلاسة فائقة مع إضافة القائمة الجانبية على اليمين.</p>
-                </div>
-                <div class="card">
-                    <span class="ver-tag">الإصدار 2.0</span>
-                    <h3>دعم اسم المستخدم في واتساب</h3>
-                    <p>إتاحة إنشاء روابط واتساب عبر اسم المستخدم (wa.me/username) بجانب رقم الهاتف.</p>
-                </div>
-                <div class="card">
-                    <span class="ver-tag">الإصدار 1.0</span>
-                    <h3>الإطلاق الأول لـ Zenon Links</h3>
-                    <p>توليد روابط واتساب وتليجرام مع تشفير الرسائل ورموز QR.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. صفحة عن التشفير -->
+        <!-- صفحة عن التشفير -->
         <section id="about" class="page">
-            <div class="section-head">
-                <h1>تقنية <span class="neon-gradient">تشفير الروابط</span></h1>
-                <p>معايير أمان وخصوصية عالية لجميع روابطك.</p>
+            <div class="hero-header">
+                <h1>آلية <span class="neon-highlight">تشفير الروابط</span></h1>
+                <p>معايير قياسية لضمان عمل روابطك بكفاءة وأمان على جميع الأجهزة.</p>
             </div>
             <div class="cards-grid">
-                <div class="card info-box">
+                <div class="card info-card">
                     <i class="fa-solid fa-code info-icon"></i>
-                    <h3>ترميز UTF-8 القياسي</h3>
-                    <p>تشفير النصوص العربية والرموز إلى صيغة URL آمنة تعمل على جميع الأنظمة دون أخطاء.</p>
+                    <h3>ترميز النصوص (URL Encoding)</h3>
+                    <p>يتم تحويل النصوص العربية والمسافات والرموز التعبيرية إلى صيغة UTF-8 القياسية الآمنة حتى لا يتلف الرابط عند المشاركة.</p>
                 </div>
-                <div class="card info-box">
+                <div class="card info-card">
                     <i class="fa-solid fa-user-shield info-icon"></i>
-                    <h3>خصوصية محلية 100%</h3>
-                    <p>تتم جميع العمليات داخل متصفحك مباشرة دون إرسال أي أرقام أو رسائل لأي خادم خارجي.</p>
+                    <h3>خصوصية تامة 100%</h3>
+                    <p>تتم جميع عمليات المعالجة والتشفير داخل متصفحك مباشرة دون إرسال أي أرقام هواتف أو رسائل إلى أي خادم خارجي.</p>
                 </div>
-                <div class="card info-box">
+                <div class="card info-card">
                     <i class="fa-solid fa-mobile-screen info-icon"></i>
                     <h3>توافق شامل</h3>
-                    <p>دعم كامل لروابط الهواتف الذكية وتطبيقات سطح المكتب والمتصفحات.</p>
+                    <p>تعمل الروابط عبر البروتوكولات الرسمية (wa.me و t.me) لفتح التطبيق مباشرة على الهواتف أو نسخة الويب على الحاسوب.</p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- التذييل مع الثقب الأسود البنفسجي وحقوق الملكية -->
+    <!-- التذييل -->
     <footer class="site-footer">
         <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
             <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -228,11 +209,11 @@
             <span class="dev-link-text">زيارة موقع المطور</span>
         </a>
 
-        <div class="social-row">
-            <a href="https://wa.me/201117092028" target="_blank" class="social-circle wa" aria-label="واتساب">
+        <div class="social-links">
+            <a href="https://wa.me/201117092028" target="_blank" class="social-btn wa-social" title="واتساب">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
-            <a href="https://t.me/201117092028" target="_blank" class="social-circle tg" aria-label="تليجرام">
+            <a href="https://t.me/201117092028" target="_blank" class="social-btn tg-social" title="تليجرام">
                 <i class="fa-brands fa-telegram"></i>
             </a>
         </div>
@@ -240,7 +221,7 @@
         <p class="copyright">جميع الحقوق محفوظة zenon®</p>
     </footer>
 
-    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+    <div id="toast" class="toast">تم النسخ بنجاح</div>
 
     <script src="app.js"></script>
 </body>
