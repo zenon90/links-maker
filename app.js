@@ -1,288 +1,259 @@
-(function initZenonLinks() {
-    var navItems = document.querySelectorAll('.nav-item');
-    var pages = document.querySelectorAll('.page');
-    var menuToggleBtn = document.getElementById('menu-toggle-btn');
-    var closeSidebarBtn = document.getElementById('close-sidebar-btn');
-    var rightSidebar = document.getElementById('right-sidebar');
-    var sidebarBackdrop = document.getElementById('sidebar-backdrop');
+function initApp() {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
 
-    var platformTabs = document.querySelectorAll('.platform-tab');
-    var idTypeRadios = document.querySelectorAll('input[name="idType"]');
-    var identifierLabel = document.getElementById('identifier-label');
-    var identifierIcon = document.getElementById('identifier-icon');
-    var identifierInput = document.getElementById('identifier-input');
-    var messageInput = document.getElementById('message-input');
-    var generateBtn = document.getElementById('generate-btn');
+    const platformBtns = document.querySelectorAll('.platform-btn');
+    const idTypeRadios = document.querySelectorAll('input[name="idType"]');
+    const identifierLabel = document.getElementById('identifier-label');
+    const identifierIcon = document.getElementById('identifier-icon');
+    const identifierInput = document.getElementById('identifier-input');
+    const messageInput = document.getElementById('message-input');
+    const generateBtn = document.getElementById('generate-btn');
 
-    var emptyState = document.getElementById('empty-state');
-    var resultBox = document.getElementById('result-box');
-    var finalUrlInput = document.getElementById('final-url');
-    var encodedPreview = document.getElementById('encoded-preview');
-    var copyBtn = document.getElementById('copy-btn');
-    var testLinkBtn = document.getElementById('test-link-btn');
-    var downloadQrBtn = document.getElementById('download-qr-btn');
-    var qrContainer = document.getElementById('qrcode-container');
+    const emptyState = document.getElementById('empty-state');
+    const resultContent = document.getElementById('result-content');
+    const finalUrlInput = document.getElementById('final-url');
+    const encodedPreview = document.getElementById('encoded-text-preview');
+    const copyBtn = document.getElementById('copy-btn');
+    const testLinkBtn = document.getElementById('test-link-btn');
+    const downloadQrBtn = document.getElementById('download-qr-btn');
+    const qrContainer = document.getElementById('qrcode-container');
 
-    var historyGrid = document.getElementById('history-grid');
-    var clearHistoryBtn = document.getElementById('clear-history-btn');
+    const historyGrid = document.getElementById('history-grid');
+    const clearHistoryBtn = document.getElementById('clear-history-btn');
 
-    var currentPlatform = 'whatsapp';
-    var currentIdType = 'phone';
+    let currentPlatform = 'whatsapp';
+    let currentIdType = 'phone';
 
-    function openSidebar() {
-        rightSidebar.classList.add('open');
-        sidebarBackdrop.classList.add('open');
-    }
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            navBtns.forEach(b => b.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active'));
 
-    function closeSidebar() {
-        rightSidebar.classList.remove('open');
-        sidebarBackdrop.classList.remove('open');
-    }
+            btn.classList.add('active');
+            const targetId = btn.getAttribute('data-target');
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) targetPage.classList.add('active');
 
-    if (menuToggleBtn) menuToggleBtn.addEventListener('click', openSidebar);
-    if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
-    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
-
-    function switchPage(targetId) {
-        navItems.forEach(function(item) {
-            if (item.getAttribute('data-target') === targetId) {
-                item.classList.add('active');
-            } else {
-                item.classList.remove('active');
-            }
-        });
-
-        pages.forEach(function(page) {
-            if (page.id === targetId) {
-                page.classList.add('active');
-            } else {
-                page.classList.remove('active');
-            }
-        });
-
-        closeSidebar();
-        if (targetId === 'history') {
-            renderHistory();
-        }
-    }
-
-    navItems.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var target = btn.getAttribute('data-target');
-            switchPage(target);
+            if (targetId === 'history') renderHistory();
         });
     });
 
-    function updateInputFields() {
+    platformBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            platformBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPlatform = btn.getAttribute('data-platform');
+            updateInputUI();
+        });
+    });
+
+    idTypeRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            currentIdType = e.target.value;
+            updateInputUI();
+        });
+    });
+
+    function updateInputUI() {
         identifierInput.value = '';
         if (currentIdType === 'phone') {
             if (currentPlatform === 'whatsapp') {
                 identifierLabel.textContent = 'رقم الهاتف (مع رمز الدولة بدون + أو أصفار)';
                 identifierInput.placeholder = 'مثال: 201000000000';
             } else {
-                identifierLabel.textContent = 'رقم الهاتف في تليجرام (مع رمز الدولة)';
+                identifierLabel.textContent = 'رقم الهاتف المرتبط بتليجرام (مع رمز الدولة)';
                 identifierInput.placeholder = 'مثال: +201000000000';
             }
             identifierIcon.className = 'fa-solid fa-phone';
         } else {
-            if (currentPlatform === 'whatsapp') {
-                identifierLabel.textContent = 'اسم المستخدم في واتساب (Username)';
-                identifierInput.placeholder = 'مثال: username (بدون @)';
-            } else {
-                identifierLabel.textContent = 'اسم المستخدم في تليجرام (Username)';
-                identifierInput.placeholder = 'مثال: username (بدون @)';
-            }
+            identifierLabel.textContent = currentPlatform === 'whatsapp'
+                ? 'اسم المستخدم في واتساب (Username)'
+                : 'اسم المستخدم في تليجرام (Username)';
+            identifierInput.placeholder = 'مثال: username (بدون @)';
             identifierIcon.className = 'fa-solid fa-at';
         }
     }
 
-    platformTabs.forEach(function(tab) {
-        tab.addEventListener('click', function() {
-            platformTabs.forEach(function(t) { t.classList.remove('active'); });
-            tab.classList.add('active');
-            currentPlatform = tab.getAttribute('data-platform');
-            updateInputFields();
-        });
-    });
-
-    idTypeRadios.forEach(function(radio) {
-        radio.addEventListener('change', function(e) {
-            currentIdType = e.target.value;
-            updateInputFields();
-        });
-    });
-
-    generateBtn.addEventListener('click', function() {
-        var rawId = identifierInput.value.trim();
-        var rawMsg = messageInput.value.trim();
+    generateBtn.addEventListener('click', () => {
+        let rawId = identifierInput.value.trim();
+        const rawMessage = messageInput.value.trim();
 
         if (!rawId) {
-            showToast('يرجى إدخال رقم الهاتف أو اسم المستخدم أولاً');
+            showToast('يرجى إدخال رقم الهاتف أو اسم المستخدم أولاً!');
             return;
         }
 
-        var encodedMsg = encodeURIComponent(rawMsg);
-        var url = '';
+        const encodedMessage = encodeURIComponent(rawMessage);
+        let generatedUrl = '';
 
         if (currentPlatform === 'whatsapp') {
             if (currentIdType === 'phone') {
-                var cleanPhone = rawId.replace(/[^0-9]/g, '');
-                url = 'https://wa.me/' + cleanPhone;
+                const cleanPhone = rawId.replace(/[^0-9]/g, '');
+                generatedUrl = `https://wa.me/${cleanPhone}`;
             } else {
-                var cleanUser = rawId.replace(/^@/, '');
-                url = 'https://wa.me/' + cleanUser;
+                const cleanUser = rawId.replace(/^@/, '');
+                generatedUrl = `https://wa.me/${cleanUser}`;
+            }
+            if (rawMessage) {
+                generatedUrl += `?text=${encodedMessage}`;
             }
         } else {
-            if (currentIdType === 'phone') {
-                var tgPhone = rawId.replace(/[^0-9+]/g, '');
-                if (tgPhone.charAt(0) !== '+') tgPhone = '+' + tgPhone;
-                url = 'https://t.me/' + tgPhone;
+            if (currentIdType === 'username') {
+                const cleanUser = rawId.replace(/^@/, '');
+                generatedUrl = `https://t.me/${cleanUser}`;
             } else {
-                var tgUser = rawId.replace(/^@/, '');
-                url = 'https://t.me/' + tgUser;
+                let cleanPhone = rawId.replace(/[^0-9+]/g, '');
+                if (!cleanPhone.startsWith('+')) cleanPhone = '+' + cleanPhone;
+                generatedUrl = `https://t.me/${cleanPhone}`;
             }
-        }
-
-        if (rawMsg) {
-            url += '?text=' + encodedMsg;
+            if (rawMessage) {
+                generatedUrl += `?text=${encodedMessage}`;
+            }
         }
 
         emptyState.classList.add('hidden');
-        resultBox.classList.remove('hidden');
+        resultContent.classList.remove('hidden');
 
-        finalUrlInput.value = url;
-        testLinkBtn.href = url;
-        encodedPreview.textContent = rawMsg ? encodedMsg : 'لا توجد رسالة مرفقة';
+        finalUrlInput.value = generatedUrl;
+        testLinkBtn.href = generatedUrl;
+        encodedPreview.textContent = rawMessage ? encodedMessage : 'لا توجد رسالة مرفقة';
 
         qrContainer.innerHTML = '';
         if (typeof QRCode !== 'undefined') {
             new QRCode(qrContainer, {
-                text: url,
-                width: 165,
-                height: 165,
-                colorDark: '#240046',
-                colorLight: '#ffffff',
+                text: generatedUrl,
+                width: 170,
+                height: 170,
+                colorDark: "#240046",
+                colorLight: "#ffffff",
                 correctLevel: QRCode.CorrectLevel.H
             });
+        } else {
+            qrContainer.innerHTML = '<p style="color:#240046;font-size:12px;">تعذر تحميل مكتبة QR بدون إنترنت</p>';
         }
 
-        saveHistory({
+        saveToHistory({
+            id: Date.now(),
             platform: currentPlatform,
             target: rawId,
-            message: rawMsg || 'بدون رسالة',
-            url: url,
+            message: rawMessage || 'بدون رسالة',
+            url: generatedUrl,
             date: new Date().toLocaleDateString('ar-EG')
         });
 
-        showToast('تم توليد الرابط وتشفير الرسالة بنجاح');
+        showToast('تم توليد الرابط وتشفير الرسالة بنجاح!');
     });
 
-    function copyText(text) {
+    function copyTextSafe(text) {
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(function() {
-                showToast('تم النسخ إلى الحافظة');
-            }).catch(function() {
-                fallbackCopy(text);
-            });
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('تم نسخ الرابط إلى الحافظة!');
+            }).catch(() => fallbackCopy(text));
         } else {
             fallbackCopy(text);
         }
     }
 
     function fallbackCopy(text) {
-        var temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
         document.execCommand('copy');
-        document.body.removeChild(temp);
-        showToast('تم النسخ إلى الحافظة');
+        document.body.removeChild(tempInput);
+        showToast('تم نسخ الرابط إلى الحافظة!');
     }
 
-    copyBtn.addEventListener('click', function() {
-        copyText(finalUrlInput.value);
+    copyBtn.addEventListener('click', () => {
+        copyTextSafe(finalUrlInput.value);
     });
 
-    downloadQrBtn.addEventListener('click', function() {
-        var img = qrContainer.querySelector('img');
-        var canvas = qrContainer.querySelector('canvas');
-        var dataUrl = img ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
+    downloadQrBtn.addEventListener('click', () => {
+        const img = qrContainer.querySelector('img');
+        const canvas = qrContainer.querySelector('canvas');
+        const dataUrl = img ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
         if (dataUrl) {
-            var a = document.createElement('a');
-            a.href = dataUrl;
-            a.download = 'Zenon-Links-' + currentPlatform + '.png';
-            a.click();
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `ZenonLinks-${currentPlatform}.png`;
+            link.click();
         }
     });
 
     function getHistory() {
         try {
-            return JSON.parse(localStorage.getItem('zenonLinksData')) || [];
+            return JSON.parse(localStorage.getItem('zenonLinksHistory')) || [];
         } catch (e) {
             return [];
         }
     }
 
-    function saveHistory(item) {
+    function saveToHistory(item) {
         try {
-            var list = getHistory();
-            list.unshift(item);
-            if (list.length > 25) list.pop();
-            localStorage.setItem('zenonLinksData', JSON.stringify(list));
+            let history = getHistory();
+            history.unshift(item);
+            if (history.length > 20) history.pop();
+            localStorage.setItem('zenonLinksHistory', JSON.stringify(history));
         } catch (e) {}
     }
 
     function renderHistory() {
-        var list = getHistory();
+        const history = getHistory();
         historyGrid.innerHTML = '';
 
-        if (list.length === 0) {
-            historyGrid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:var(--text-muted);">لا توجد روابط محفوظة في السجل حتى الآن.</p>';
+        if (history.length === 0) {
+            historyGrid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">لا توجد روابط محفوظة في السجل حتى الآن.</p>`;
             return;
         }
 
-        list.forEach(function(item) {
-            var isWa = item.platform === 'whatsapp';
-            var card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML =
-                '<div class="history-header">' +
-                    '<span class="badge ' + (isWa ? 'badge-wa' : 'badge-tg') + '">' +
-                        '<i class="fa-brands fa-' + item.platform + '"></i> ' + (isWa ? 'واتساب' : 'تليجرام') +
-                    '</span>' +
-                    '<small style="color:var(--text-muted);">' + item.date + '</small>' +
-                '</div>' +
-                '<p><strong>المستلم:</strong> ' + item.target + '</p>' +
-                '<p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;"><strong>الرسالة:</strong> ' + item.message + '</p>' +
-                '<span class="history-link">' + item.url + '</span>' +
-                '<div style="display:flex; gap:8px; margin-top:12px;">' +
-                    '<button type="button" class="btn-outline hist-copy-btn" data-url="' + item.url + '">نسخ</button>' +
-                    '<a href="' + item.url + '" target="_blank" class="btn-secondary">فتح</a>' +
-                '</div>';
+        history.forEach(item => {
+            const isWa = item.platform === 'whatsapp';
+            const card = document.createElement('div');
+            card.className = 'card glass-card';
+            card.innerHTML = `
+                <div class="history-item-header">
+                    <span class="badge-platform ${isWa ? 'badge-wa' : 'badge-tg'}">
+                        <i class="fa-brands fa-${item.platform}"></i> ${isWa ? 'واتساب' : 'تليجرام'}
+                    </span>
+                    <small style="color: var(--text-muted);">${item.date}</small>
+                </div>
+                <p><strong>المستلم:</strong> ${item.target}</p>
+                <p style="font-size:0.9rem; color: var(--text-muted); margin-top:5px;"><strong>الرسالة:</strong> ${item.message}</p>
+                <span class="history-url">${item.url}</span>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button type="button" class="neon-btn-outline copy-hist-btn" data-url="${item.url}">نسخ</button>
+                    <a href="${item.url}" target="_blank" class="neon-btn-secondary">فتح</a>
+                </div>
+            `;
             historyGrid.appendChild(card);
         });
 
-        document.querySelectorAll('.hist-copy-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                copyText(btn.getAttribute('data-url'));
+        document.querySelectorAll('.copy-hist-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                copyTextSafe(btn.getAttribute('data-url'));
             });
         });
     }
 
-    clearHistoryBtn.addEventListener('click', function() {
+    clearHistoryBtn.addEventListener('click', () => {
         try {
-            localStorage.removeItem('zenonLinksData');
+            localStorage.removeItem('zenonLinksHistory');
         } catch (e) {}
         renderHistory();
-        showToast('تم مسح السجل');
+        showToast('تم مسح السجل بنجاح');
     });
 
     function showToast(msg) {
-        var toast = document.getElementById('toast');
+        const toast = document.getElementById('toast');
         toast.textContent = msg;
         toast.classList.add('show');
-        setTimeout(function() {
-            toast.classList.remove('show');
-        }, 2800);
+        setTimeout(() => toast.classList.remove('show'), 3000);
     }
-})();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
